@@ -1,0 +1,25 @@
+# .github/workflows/actions.lock が workflow の uses: と食い違っていたり、
+# 固定したコミットが上流から消えていたら落とす。
+# 公式テンプレ: https://github.com/github/gh-actions-lock/blob/main/.github/workflows/verify-lockfile.yml
+# 直し方: ローカルで `gh actions-lock` を実行して actions.lock をコミットする。
+name: verify-lockfile
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.4.0
+      - run: gh actions-lock --verify
