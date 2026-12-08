@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # GitHub Actions の版を上げる PR を週1回出す。actions.lock も同じ PR で作り直される。
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # 公開から7日たった版だけを取り込む。乗っ取りで出た版が取り下げられる前に入らないようにするため。
+    cooldown:
+      default-days: 7
+    # すべての action の更新を1本の PR にまとめる。
+    groups:
+      actions:
+        patterns:
+          - "*"
